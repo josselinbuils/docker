@@ -1,4 +1,3 @@
-version: '3.7'
 services:
   blog:
     build:
@@ -48,7 +47,7 @@ services:
     restart: always
 
   reverseproxy:
-    image: caddy:2.10.2-alpine
+    image: caddy:2.11.9-alpine
     logging:
       driver: "json-file"
       options:
@@ -76,7 +75,7 @@ services:
     restart: always
 
   volleyballstats:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     expose:
       - "80"
     logging:
