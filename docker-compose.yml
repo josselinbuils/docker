@@ -89,3 +89,5 @@ services:
       - ./volleyball-stats/site:/usr/share/nginx/html/volleyball:ro
       - ./volleyball-stats/video_key.conf:/etc/nginx/volleyball_video_key.conf:ro
       - ./volleyball-stats/feedback:/var/log/nginx/feedback
+      - ./volleyball-stats/social:/usr/share/nginx/social:ro
+      - ./volleyball-stats/social_tokens.conf:/etc/nginx/volleyball_social_tokens.conf:ro
