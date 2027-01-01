@@ -18,13 +18,12 @@ services:
   buildmanager:
     build: https://github.com/josselinbuils/build-manager.git
     expose:
+      - "8090"
       - "9001"
     logging:
       driver: "json-file"
       options:
         max-size: "100k"
-    ports:
-      - "8090:8090"
     restart: always
     volumes:
       - ./build-manager/config.json:/build-manager/config.json
