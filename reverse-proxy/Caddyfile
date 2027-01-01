@@ -33,6 +33,11 @@ josselinbuils.dev {
 		output stdout
 		format json
 	}
+	# GitHub's webhook: the build manager checks its signature.
+	handle /build-manager/webhook {
+		rewrite * /webhook
+		reverse_proxy buildmanager:8090
+	}
 	handle /build-manager* {
 		# Websockets only.
 		@websocket header Upgrade websocket
