@@ -43,6 +43,7 @@ services:
       - ./portfolio/assets:/portfolio/public/assets
       - ./portfolio/config.json:/portfolio/config.json
       - ./portfolio/data:/portfolio/data
+      - /var/lib/private/ocpp-relay:/portfolio/data/Charger:ro
       - ./portfolio/persistentState.json:/portfolio/persistentState.json
     restart: always
 
