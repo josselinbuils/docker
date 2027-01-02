@@ -4,11 +4,21 @@ This repository contains docker configuration files which allows to run my appli
 
 ### Run
 
-  - `docker-compose up -d`
+On the VPS, in `/home/ubuntu/docker`:
+
+```bash
+docker compose up -d
+```
 
 ### Build
 
- - `docker-compose build --force-rm --no-cache service`
+The build manager does it after each push to `portfolio` and `blog`. For the other services:
+
+```bash
+docker compose build <service> && docker compose up -d <service>
+```
+
+Add `--no-cache` to `build` to start from scratch.
 
 ### Volleyball stats
 
@@ -47,10 +57,10 @@ cp monitoring/vbs-monitor.sh /usr/local/bin/ && cp monitoring/vbs-monitor.cron /
 
 - Remove all containers: `docker rm $(docker ps -a -q)`
 
-- Access a container bash: `docker exec -i -t id/name bash`
+- Open a shell in a container: `docker exec -it id/name sh`
 
-- Leave a container bash: `exit`
+- Leave the shell: `exit`
 
 - Get logs from a container: `docker logs [-f] id/name`
 
-- List open ports on Ubuntu: `netstat -tulnp`
+- List open ports on Ubuntu: `ss -tulnp`
